@@ -1,0 +1,23 @@
+[package]
+name = "trimmomatic-rust"
+version = "0.1.0"
+edition = "2021"
+license-file = "LICENSE"
+description = "High-performance Rust port of Trimmomatic 0.36 with byte-identical trimming output and parallel libdeflate gzip compression"
+
+[[bin]]
+name = "trimmomatic-rust"
+path = "src/main.rs"
+
+[dependencies]
+anyhow = "1"
+crossbeam-channel = "0.5"
+flate2 = { version = "1", default-features = false, features = ["zlib-ng"] }
+libdeflater = "1"
+memchr = "2"
+num_cpus = "1"
+
+[profile.release]
+lto = "thin"
+codegen-units = 1
+opt-level = 3
