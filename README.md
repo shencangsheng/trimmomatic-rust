@@ -54,4 +54,4 @@ trimmomatic-rust SE -threads 8 -phred33 \
 
 ## License
 
-Licensed under the **MIT Non-Commercial License (MITNC)** — see [LICENSE](LICENSE) for details. Commercial use requires prior explicit written permission from the copyright holder.
+Licensed under the **MIT + No Capture License (MITNC-1.1)** (`SPDX-License-Identifier: LicenseRef-MITNC-1.1`, Source-Available / Not OSI Open Source) — see [LICENSE](LICENSE) for full terms.
