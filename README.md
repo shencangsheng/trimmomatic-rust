@@ -9,6 +9,22 @@ High-performance Rust port of **Trimmomatic 0.36** designed for **100% byte-iden
 - **Parallel `libdeflate` gzip compression**: Each worker compresses surviving batches directly into standalone valid gzip members (standard multi-member `.fastq.gz`, fully compatible with `gzip`, `pigz`, `bwa`, `fastqc`, etc.).
 - **Ordered writer & `/dev/null` fast path**: Single writer thread reorders batches by `batch_id` via `BTreeMap` for strict input-order preservation. Outputs directed to `/dev/null` automatically skip both serialization and compression.
 
+## Benchmark (Linux CentOS 7)
+
+![CentOS 7 Performance Benchmark](docs/benchmark-centos7.svg)
+
+Test environment: CentOS Linux 7 (`x86_64`, `glibc 2.17`), 20 CPU / 36 GiB container, `50,534,869` paired-end reads (`4.4 GiB` R1 + `3.6 GiB` R2), `-threads 20 -phred33 ILLUMINACLIP:TruSeq3-PE.fa:2:30:10:8:true LEADING:3 TRAILING:3 SLIDINGWINDOW:4:20 MINLEN:51` (`1U`/`2U` to `/dev/null` on `trimmomatic-rust`, `-compress-level 6`).
+
+| Metric | Java 0.36 (`fastqsplitter` + 5× `Trimmomatic-pigz`) | `trimmomatic-rust` (`0.36-rust-0.1.0`) |
+| --- | --- | --- |
+| Wall-clock time | `434.74 s` (`7m 15s`) | **`61.03 s` (`1m 01s`, 7.12× faster)** |
+| Average CPU (20 cores) | `11.76` cores (`58.8%`) | **`18.51` cores (`92.6%`)** |
+| Peak RSS memory | `24.26 GiB` | **`0.27 GiB` (`276.1 MiB`, 90× lower)** |
+| `trimmed_1P.fastq.gz` | `4.0 GiB` | **`3.8 GiB`** (`4,051,302,332 B`) |
+| `trimmed_2P.fastq.gz` | `3.2 GiB` | **`3.1 GiB`** (`3,249,387,086 B`) |
+| Temporary split disk | 5 shard FASTQ pairs | **None** |
+| Surviving read counts | `49,001,264` both / `596,291` 1U / `877,565` 2U / `59,749` dropped | **Identical (`gzip -t` OK)** |
+
 ## Trimmomatic 0.36 Exact Parity
 
 Validated byte-for-byte (decompressed `sha256`) against `trimmomatic-0.36-pigz.jar` across PE, P21S, and SE modes, including 0.36-specific behaviors:
