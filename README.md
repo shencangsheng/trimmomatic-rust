@@ -25,6 +25,25 @@ Test environment: CentOS Linux 7 (`x86_64`, `glibc 2.17`), 20 CPU / 36 GiB conta
 | Temporary split disk | 5 shard FASTQ pairs | **None** |
 | Surviving read counts | `49,001,264` both / `596,291` 1U / `877,565` 2U / `59,749` dropped | **Identical (`gzip -t` OK)** |
 
+### Multi-Core Scaling & Marginal Cost
+
+![Multi-Core Scaling & Marginal Cost](docs/scaling-centos7.svg)
+
+Serial container runs (`--cpus N --memory 8000m`) on the same `50,534,869`-pair dataset (`1P=4,051,302,332 B`, `2P=3,249,387,086 B` across all tiers):
+
+| Cores | Wall-clock time | Speedup (vs 8c) | Avg CPU (Util) | Allocated (`core·s`) | Marginal gain (`s/core`) | Peak RSS |
+| --- | --- | --- | --- | --- | --- | --- |
+| 6 | `178.85 s` (`2m 59s`) | `0.76×` | `6.00 / 6` (`100.0%`) | `1073.1` | — | `88.5 MiB` |
+| 8 | `135.13 s` (`2m 15s`) | `1.00×` | `7.99 / 8` (`99.9%`) | `1081.0` | `21.86` (6→8c) | `115.2 MiB` |
+| **12** | **`90.84 s` (`1m 31s`)** | **`1.49×`** | **`11.98 / 12` (`99.8%`)** | **`1090.1`** | `11.07` (8→12c) | `169.2 MiB` |
+| 16 | `72.04 s` (`1m 12s`) | `1.88×` | `15.86 / 16` (`99.1%`) | `1152.6` | `4.70` (12→16c) | `223.0 MiB` |
+| 20* | `61.03 s` (`1m 01s`) | `2.21×` | `18.51 / 20` (`92.6%`) | `1220.6` | `2.75` (16→20c) | `276.1 MiB` |
+
+> `*` 20-core row is from the prior solo benchmark run (`36 GiB` container).
+
+- **Multi-sample / high-concurrency**: `8 cores / 4 GiB` keeps `99.9%` utilization and minimizes core·seconds (while avoiding disk I/O contention).
+- **Single-sample / TAT**: `12 cores / 4 GiB` sits at the near-linear knee (`+1.6%` core·seconds vs 6c); `16 cores / 4 GiB` trades `+5.7%` core·seconds for `72.0 s` wall time.
+
 ## Trimmomatic 0.36 Exact Parity
 
 Validated byte-for-byte (decompressed `sha256`) against `trimmomatic-0.36-pigz.jar` across PE, P21S, and SE modes, including 0.36-specific behaviors:

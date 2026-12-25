@@ -1,0 +1,167 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 460" width="920" height="460" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif">
+  <defs>
+    <linearGradient id="tealGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#14b8a6"/>
+      <stop offset="100%" stop-color="#0f766e"/>
+    </linearGradient>
+    <linearGradient id="tealSweet" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#0d9488"/>
+      <stop offset="100%" stop-color="#115e59"/>
+    </linearGradient>
+    <linearGradient id="amberGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#fbbf24"/>
+      <stop offset="100%" stop-color="#d97706"/>
+    </linearGradient>
+    <linearGradient id="slateGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#94a3b8"/>
+      <stop offset="100%" stop-color="#64748b"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Outer card (readable on both GitHub light & dark modes) -->
+  <rect x="1" y="1" width="918" height="458" rx="14" fill="#ffffff" stroke="#e2e8f0" stroke-width="2"/>
+
+  <!-- Header -->
+  <text x="36" y="42" font-size="20" font-weight="700" fill="#0f172a">Multi-Core Scaling &amp; Marginal Cost (CentOS 7)</text>
+  <text x="36" y="64" font-size="12.5" fill="#475569">50,534,869 PE read pairs (8.0 GiB .fastq.gz) · Serial container runs (--cpus N --memory 8000m) · Exact output parity across all tiers</text>
+
+  <!-- Legend -->
+  <rect x="598" y="25" width="12" height="12" rx="3" fill="url(#tealGrad)"/>
+  <text x="615" y="36" font-size="11.5" fill="#0f766e" font-weight="600">Near-linear (6–12c)</text>
+  <rect x="742" y="25" width="12" height="12" rx="3" fill="url(#amberGrad)"/>
+  <text x="759" y="36" font-size="11.5" fill="#b45309" font-weight="600">Diminishing (&gt;12c)</text>
+
+  <line x1="36" y1="82" x2="884" y2="82" stroke="#e2e8f0" stroke-width="1"/>
+
+  <!-- Left Panel: Wall-Clock Time & Speedup -->
+  <g transform="translate(36, 100)">
+    <rect x="0" y="0" width="416" height="280" rx="10" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1"/>
+    <text x="20" y="28" font-size="14" font-weight="700" fill="#0f172a">Wall-Clock Time &amp; Speedup</text>
+    <text x="20" y="45" font-size="11.5" fill="#64748b">Lower is better (seconds, speedup relative to 8 cores)</text>
+
+    <!-- Sweet-spot badge -->
+    <rect x="304" y="14" width="94" height="22" rx="11" fill="#ccfbf1"/>
+    <text x="351" y="29" font-size="11" font-weight="700" fill="#0f766e" text-anchor="middle">12c sweet spot</text>
+
+    <!-- Horizontal dashed gridlines: 0..200s -> y=220..88 (0.66 px/s) -->
+    <line x1="48" y1="88"  x2="394" y2="88"  stroke="#e2e8f0" stroke-width="1" stroke-dasharray="3 3"/>
+    <line x1="48" y1="121" x2="394" y2="121" stroke="#e2e8f0" stroke-width="1" stroke-dasharray="3 3"/>
+    <line x1="48" y1="154" x2="394" y2="154" stroke="#e2e8f0" stroke-width="1" stroke-dasharray="3 3"/>
+    <line x1="48" y1="187" x2="394" y2="187" stroke="#e2e8f0" stroke-width="1" stroke-dasharray="3 3"/>
+    <line x1="48" y1="220" x2="394" y2="220" stroke="#94a3b8" stroke-width="1"/>
+
+    <!-- Y-axis ticks -->
+    <text x="42" y="92"  font-size="10.5" fill="#64748b" text-anchor="end">200</text>
+    <text x="42" y="125" font-size="10.5" fill="#64748b" text-anchor="end">150</text>
+    <text x="42" y="158" font-size="10.5" fill="#64748b" text-anchor="end">100</text>
+    <text x="42" y="191" font-size="10.5" fill="#64748b" text-anchor="end">50</text>
+    <text x="42" y="224" font-size="10.5" fill="#64748b" text-anchor="end">0</text>
+
+    <!-- 6c: 178.85s -> h=118.0, y=102.0 -->
+    <rect x="64" y="102" width="46" height="118" rx="5" fill="url(#tealGrad)"/>
+    <text x="87" y="95" font-size="11" font-weight="700" fill="#0f766e" text-anchor="middle">178.9s</text>
+    <text x="87" y="238" font-size="11.5" font-weight="700" fill="#0f172a" text-anchor="middle">6c</text>
+    <text x="87" y="253" font-size="10.5" fill="#64748b" text-anchor="middle">0.76×</text>
+
+    <!-- 8c: 135.13s -> h=89.2, y=130.8 -->
+    <rect x="131" y="131" width="46" height="89" rx="5" fill="url(#tealGrad)"/>
+    <text x="154" y="124" font-size="11" font-weight="700" fill="#0f766e" text-anchor="middle">135.1s</text>
+    <text x="154" y="238" font-size="11.5" font-weight="700" fill="#0f172a" text-anchor="middle">8c</text>
+    <text x="154" y="253" font-size="10.5" fill="#64748b" text-anchor="middle">1.00×</text>
+
+    <!-- 12c (sweet spot): 90.84s -> h=60.0, y=160.0 -->
+    <rect x="194" y="76" width="54" height="186" rx="6" fill="#ccfbf1" fill-opacity="0.38" stroke="#14b8a6" stroke-width="1" stroke-dasharray="3 2"/>
+    <rect x="198" y="160" width="46" height="60" rx="5" fill="url(#tealSweet)"/>
+    <text x="221" y="153" font-size="11" font-weight="700" fill="#115e59" text-anchor="middle">90.8s</text>
+    <text x="221" y="238" font-size="11.5" font-weight="700" fill="#115e59" text-anchor="middle">12c</text>
+    <text x="221" y="253" font-size="10.5" font-weight="600" fill="#0f766e" text-anchor="middle">1.49×</text>
+
+    <!-- 16c: 72.04s -> h=47.5, y=172.5 -->
+    <rect x="265" y="172" width="46" height="48" rx="5" fill="url(#amberGrad)"/>
+    <text x="288" y="165" font-size="11" font-weight="700" fill="#b45309" text-anchor="middle">72.0s</text>
+    <text x="288" y="238" font-size="11.5" font-weight="700" fill="#0f172a" text-anchor="middle">16c</text>
+    <text x="288" y="253" font-size="10.5" fill="#64748b" text-anchor="middle">1.88×</text>
+
+    <!-- 20c*: 61.03s -> h=40.3, y=179.7 -->
+    <rect x="332" y="180" width="46" height="40" rx="5" fill="url(#slateGrad)"/>
+    <text x="355" y="173" font-size="11" font-weight="700" fill="#475569" text-anchor="middle">61.0s</text>
+    <text x="355" y="238" font-size="11.5" font-weight="700" fill="#0f172a" text-anchor="middle">20c*</text>
+    <text x="355" y="253" font-size="10.5" fill="#64748b" text-anchor="middle">2.21×</text>
+
+    <text x="221" y="270" font-size="10" fill="#94a3b8" text-anchor="middle">*20c from prior solo reference run (36 GiB container)</text>
+  </g>
+
+  <!-- Right Panel: Marginal Gain & Core-Seconds Cost -->
+  <g transform="translate(468, 100)">
+    <rect x="0" y="0" width="416" height="280" rx="10" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1"/>
+    <text x="20" y="28" font-size="14" font-weight="700" fill="#0f172a">Marginal Gain per Added Core</text>
+    <text x="20" y="45" font-size="11.5" fill="#64748b">Seconds saved per +1 core between adjacent tiers</text>
+
+    <!-- Horizontal dashed gridlines: 0..25 s/core -> y=172..80 (3.68 px/(s/c)) -->
+    <line x1="48" y1="98"  x2="394" y2="98"  stroke="#e2e8f0" stroke-width="1" stroke-dasharray="3 3"/>
+    <line x1="48" y1="135" x2="394" y2="135" stroke="#e2e8f0" stroke-width="1" stroke-dasharray="3 3"/>
+    <line x1="48" y1="172" x2="394" y2="172" stroke="#94a3b8" stroke-width="1"/>
+
+    <!-- Y-axis ticks -->
+    <text x="42" y="102" font-size="10.5" fill="#64748b" text-anchor="end">20</text>
+    <text x="42" y="139" font-size="10.5" fill="#64748b" text-anchor="end">10</text>
+    <text x="42" y="176" font-size="10.5" fill="#64748b" text-anchor="end">0</text>
+
+    <!-- 6->8c: 21.86 s/c -> h=80.4, y=91.6 -->
+    <rect x="65" y="92" width="60" height="80" rx="5" fill="url(#tealGrad)"/>
+    <text x="95" y="85" font-size="11" font-weight="700" fill="#0f766e" text-anchor="middle">21.86 s/c</text>
+    <text x="95" y="188" font-size="11" font-weight="600" fill="#334155" text-anchor="middle">6 → 8c</text>
+
+    <!-- 8->12c: 11.07 s/c -> h=40.7, y=131.3 -->
+    <rect x="147" y="131" width="60" height="41" rx="5" fill="url(#tealGrad)"/>
+    <text x="177" y="124" font-size="11" font-weight="700" fill="#0f766e" text-anchor="middle">11.07 s/c</text>
+    <text x="177" y="188" font-size="11" font-weight="600" fill="#334155" text-anchor="middle">8 → 12c</text>
+
+    <!-- 12->16c: 4.70 s/c -> h=17.3, y=154.7 -->
+    <rect x="229" y="155" width="60" height="17" rx="4" fill="url(#amberGrad)"/>
+    <text x="259" y="148" font-size="11" font-weight="700" fill="#b45309" text-anchor="middle">4.70 s/c</text>
+    <text x="259" y="188" font-size="11" font-weight="600" fill="#334155" text-anchor="middle">12 → 16c</text>
+
+    <!-- 16->20c*: 2.75 s/c -> h=10.1, y=161.9 -->
+    <rect x="311" y="162" width="60" height="10" rx="3" fill="url(#amberGrad)"/>
+    <text x="341" y="155" font-size="11" font-weight="700" fill="#b45309" text-anchor="middle">2.75 s/c</text>
+    <text x="341" y="188" font-size="11" font-weight="600" fill="#334155" text-anchor="middle">16 → 20c*</text>
+
+    <!-- Divider -->
+    <line x1="20" y1="202" x2="396" y2="202" stroke="#e2e8f0" stroke-width="1"/>
+
+    <!-- Core-seconds & CPU Utilization mini-table -->
+    <text x="20" y="220" font-size="11" font-weight="700" fill="#0f172a">Core·s Cost &amp; CPU Util</text>
+    <text x="195" y="220" font-size="10.5" font-weight="700" fill="#334155" text-anchor="middle">6c</text>
+    <text x="242" y="220" font-size="10.5" font-weight="700" fill="#334155" text-anchor="middle">8c</text>
+    <text x="289" y="220" font-size="10.5" font-weight="700" fill="#115e59" text-anchor="middle">12c</text>
+    <text x="336" y="220" font-size="10.5" font-weight="700" fill="#b45309" text-anchor="middle">16c</text>
+    <text x="380" y="220" font-size="10.5" font-weight="700" fill="#64748b" text-anchor="middle">20c*</text>
+
+    <text x="20" y="238" font-size="10.5" fill="#64748b">Allocated (core·s)</text>
+    <text x="195" y="238" font-size="10.5" font-weight="600" fill="#0f766e" text-anchor="middle">1073</text>
+    <text x="242" y="238" font-size="10.5" font-weight="600" fill="#0f766e" text-anchor="middle">1081</text>
+    <text x="289" y="238" font-size="10.5" font-weight="700" fill="#115e59" text-anchor="middle">1090</text>
+    <text x="336" y="238" font-size="10.5" font-weight="600" fill="#b45309" text-anchor="middle">1153</text>
+    <text x="380" y="238" font-size="10.5" font-weight="600" fill="#64748b" text-anchor="middle">1221</text>
+
+    <text x="20" y="255" font-size="10.5" fill="#64748b">CPU Utilization</text>
+    <text x="195" y="255" font-size="10.5" font-weight="600" fill="#0f766e" text-anchor="middle">100.0%</text>
+    <text x="242" y="255" font-size="10.5" font-weight="600" fill="#0f766e" text-anchor="middle">99.9%</text>
+    <text x="289" y="255" font-size="10.5" font-weight="700" fill="#115e59" text-anchor="middle">99.8%</text>
+    <text x="336" y="255" font-size="10.5" font-weight="600" fill="#b45309" text-anchor="middle">99.1%</text>
+    <text x="380" y="255" font-size="10.5" font-weight="600" fill="#64748b" text-anchor="middle">92.6%</text>
+
+    <text x="20" y="271" font-size="10.5" fill="#64748b">Peak RSS (MiB)</text>
+    <text x="195" y="271" font-size="10.5" fill="#475569" text-anchor="middle">88.5</text>
+    <text x="242" y="271" font-size="10.5" fill="#475569" text-anchor="middle">115.2</text>
+    <text x="289" y="271" font-size="10.5" fill="#475569" text-anchor="middle">169.2</text>
+    <text x="336" y="271" font-size="10.5" fill="#475569" text-anchor="middle">223.0</text>
+    <text x="380" y="271" font-size="10.5" fill="#475569" text-anchor="middle">276.1</text>
+  </g>
+
+  <!-- Footer -->
+  <rect x="36" y="396" width="848" height="46" rx="8" fill="#f0fdfa" stroke="#99f6e4" stroke-width="1"/>
+  <text x="460" y="416" font-size="12" font-weight="600" fill="#115e59" text-anchor="middle">6–12 cores scale near-linearly (99.8%–100.0% CPU util, only +1.6% core·seconds) · Above 12 cores, marginal gain drops sharply</text>
+  <text x="460" y="433" font-size="11.5" fill="#0f766e" text-anchor="middle">Recommended: 8c / 4 GiB for multi-sample concurrency · 12c / 4 GiB (cost-optimal) or 16c / 4 GiB (speed) for TAT · Peak RSS: 88.5–276.1 MiB</text>
+</svg>
